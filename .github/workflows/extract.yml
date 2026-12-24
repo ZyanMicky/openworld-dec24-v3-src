@@ -1,0 +1,19 @@
+name: extract
+on: push
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract src zip to root and clean up
+        run: |
+          unzip -o openworld-dec24-v3-src.zip
+          rm -f openworld-dec24-v3-src.zip
+          rm -f .github/workflows/extract.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract src files to root"
+          git push
